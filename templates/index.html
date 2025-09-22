@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake Review Classifier</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fake Review Detection in Online Reviews</h1>
+            <p>Detect whether a review is Legitimate or Fraudulent using Machine Learning.</p>
+        </header>
+
+        <!-- Expandable Sections -->
+        <button class="accordion">Abstract</button>
+        <div class="panel">
+            <p>In today's world, review fraud has devalued the experience for businesses and customers. This project uses Logistic Regression with Count Vectorizer to detect fake reviews with an accuracy of 85% and recall of 92%. The system is trained on Amazon Verified Purchase labeled dataset.</p>
+        </div>
+
+        <button class="accordion">Related Links</button>
+        <div class="panel">
+            <ul>
+                <li><a href="https://www.kaggle.com/akudnaver/amazon-reviews-dataset" target="_blank">Dataset utilized</a></li>
+                <li><a href="https://github.com/Shivesh5556?tab=repositories" target="_blank">Github</a></li>
+            </ul>
+        </div>
+
+        <!-- Classifier -->
+        <section>
+            <h2>Fake Review Classifier</h2>
+            <form method="POST">
+                <textarea name="review" placeholder="Enter your review here..." required></textarea>
+                <button type="submit">Check</button>
+            </form>
+            {% if result %}
+                <div class="result {{ status }}">{{ result }}</div>
+            {% endif %}
+        </section>
+    </div>
+
+    <script>
+        // Accordion functionality
+        var acc = document.getElementsByClassName("accordion");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
